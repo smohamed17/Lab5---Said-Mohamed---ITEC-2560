@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title></title>
+</head>
+<body>
+
+
+<p id="mouse-movement">Move your mouse around this webpage.</p>
+
+
+<script>
+  // creating
+  let mouseCount = 0
+
+
+  let message = document.querySelector('#mouse-movement')
+
+  message.addEventListener('mouseover', function () {
+    mouseCount = mouseCount + 1
+    if (mouseCount == 1) {
+      message.innerText = 'Your mouse is on this message this time: ' + mouseCount
+    } else {
+      message.innerHTML = "Your mouse is on this message this many times: " + mouseCount
+    }
+  })
+
+  message.addEventListener('mouseout', function () {
+    message.innerHTML = "Your mouse is off this message."
+  })
+
+
+
+</script>
+
+
+
+</body>
+</html>

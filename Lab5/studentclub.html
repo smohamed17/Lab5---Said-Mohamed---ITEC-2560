@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Club Membership</title>
+
+  <style>
+
+    input {
+      width: 100%;
+      padding: 5px;
+      margin: 5px 5px 5px 0px;
+      box-sizing: border-box;
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+<h1>Student Club Roster</h1>
+
+<h2>Add Students</h2>
+
+<label for="student-name">Student Name</label><input id="student-name" name="student-name">
+<br>
+<label for="student-id">Student ID</label><input id="student-id" name="student-id">
+<br>
+<label for="student-gpa">Student GPA</label><input id="student-gpa" name="student-gpa" type="number">
+<br>
+<button id="add-student">Add Student</button>
+
+<h2>Student List</h2>
+
+<p>There are
+  <span id="student-count">
+          <!-- use JavaScript to count the number of students, and show here -->
+        </span>
+  student(s) in the club.</p>
+
+<ul id="student-list">
+  <!-- use JavaScript to create li elements  -->
+</ul>
+
+<script>
+// made by Said Mohamed:
+
+  // making a variable list
+  let studentName = document.querySelector('#student-name')
+  let studentId = document.querySelector('#student-id')
+  let studentGpa = document.querySelector('#student-gpa')
+  let spanCountElement = document.querySelector('#student-count')
+  let studentListEl = document.querySelector('#student-list')
+  let addStudentEl = document.querySelector('#add-student')
+
+
+
+
+  //variable representing the number
+  let studentCount = 0
+  spanCountElement.innerHTML = studentCount
+
+// event listener.
+  addStudentEl.addEventListener('click', function() {
+      let studentNames = studentName.value;
+      let idStudents = studentId.value;
+      let gpaStudents = studentGpa.value;
+
+      // creating an if statement.
+
+      if (studentNames == '') {
+          alert("Please enter your name.")
+          return;
+      }
+      if (idStudents == '') {
+          alert("Please enter your student ID.")
+          return;
+      }
+
+      if (gpaStudents < 0 || gpaStudents > 4) {
+          alert("Please enter your GPA")
+
+      }
+
+      // adding the new li element into the code.
+      let newListItem = document.createElement('li')
+      newListItem.innerHTML = `Student Name: ${studentNames} , Student ID: ${idStudents} , GPA: ${gpaStudents}`;
+      studentListEl.appendChild(newListItem)
+
+      studentCount++
+      spanCountElement.innerHTML = studentCount
+
+  //clearing values.
+  studentName.value = ''
+  studentId.value = ''
+  studentGpa.value = ''
+  })
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+</head>
+<body>
+
+  <label>Enter some text to add to the list</label>
+  <input id="new-text"></input>
+  <button id="add-text">Add</button>
+
+  <!-- Empty unordered list -->
+  <ul id="list-of-text"></ul>
+
+  <!-- Empty list -->
+  <button id="clear-all">Clear</button>
+
+<script>
+
+  let textInput = document.querySelector('#new-text')
+  let addButtons = document.querySelector('#add-text')
+  let textList = document.querySelector('#list-of-text')
+  let clearButtons = document.querySelector('#clear-all')
+
+  let elementsInList = 0 // tracking numbers in list
+  let maxElements = 10 // max numbers
+
+  document.addEventListener('keyup', function () {
+    if (event.keyCode == 13 || event.key == 'Enter') {
+      addButton.click() //click the addButton if user presses enter key
+    }
+  })
+
+
+  addButtons.addEventListener('click', function () {
+    // read the text in the input
+    let newText = textInput.value
+
+    if (newText.length == 0) { // validating the user has typed some text
+      alert("Enter some text")
+      return
+    }
+
+    if (elementsInList >= maxElements) { // checking the max number is not exceeded
+      alert('no more elements can be added to the list')
+      return
+    }
+// creating a list
+    let newListItem = document.createElement('li')
+
+    newListItem.innerHTML = newText
+    textList.appendChild(newListItem)
+    textInput.value = ''
+    elementsInList++
+  })
+// clearing the text in the input
+    clearButtons.addEventListener('click', function () {
+      textList.innerHTML = ''
+      elementsInList = 0
+    })
+
+</script>
+
+
+</body>
+</html>

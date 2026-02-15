@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+    <div class="container-fluid">
+
+        <h1>Computer Programming</h1>
+
+        <h2 id="width"></h2>
+
+        <div class="row">
+            <div class="col-md-6">
+                <img src="http://placekitten.com/200/300" alt="" class="img-thumbnail">
+
+            </div>
+            <div class="col-sm-4">
+                <h2>Python</h2>
+                <p>Python is an interpreted language</p>
+            </div>
+
+        </div>
+
+    </div>
+<script>
+    function displayWidth() {
+        let width = document.body.scrollWidth;
+        let widthDisplayEl = document.querySelector('#width')
+        widthDisplayEl.innerText = `Window width =${width} pixels`
+    }
+
+    displayWidth();
+
+    window.addEventListener('resize', displayWidth);
+
+
+
+</script>
+
+
+</body>
+</html>

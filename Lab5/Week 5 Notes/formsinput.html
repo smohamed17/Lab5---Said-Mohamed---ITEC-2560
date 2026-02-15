@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+</head>
+<body>
+
+  <label>Please enter your name</label>
+  <input type="text" id="username">
+  <button id="save-user-name">Save</button>
+
+  <p id="welcome-message"></p>
+
+
+<script>
+
+  let saveButton = document.querySelector('#save-user-name')
+  let nameInput = document.querySelector('#username')
+  let welcomeMessage =document.querySelector('#welcome-message')
+
+  saveButton.addEventListener('click', function () {
+    let name = nameInput.value
+
+    if (name.length < 2) {
+      welcomeMessage.innerText = 'Please enter at least 2 letters'
+    } else {
+      welcomeMessage.innerHTML = `Welcome, ${name}!`
+    }
+  })
+
+
+
+</script>
+
+
+
+</body>
+</html>
